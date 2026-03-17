@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "firstname": "Rune",
+    "lastname": "Panda",
+    "isPresent": false,
+    "groupId": null
+  },
+  {
+    "id": 2,
+    "firstname": "Jane",
+    "lastname": "Doe",
+    "isPresent": true,
+    "groupId": null
+  },
+  {
+    "id": 3,
+    "firstname": "Ben",
+    "lastname": "Alm",
+    "isPresent": true,
+    "groupId": null
+  },
+  {
+    "id": 4,
+    "firstname": "jdksj",
+    "lastname": "Almndms",
+    "isPresent": true,
+    "groupId": null
+  },
+  {
+    "id": 5,
+    "firstname": "jdksj",
+    "lastname": "Almndms",
+    "isPresent": true,
+    "groupId": null
+  },
+  {
+    "id": 6,
+    "firstname": "jdksj",
+    "lastname": "Almndms",
+    "isPresent": true,
+    "groupId": null
+  },
+  {
+    "id": 7,
+    "firstname": "jdksj",
+    "lastname": "Almndms",
+    "isPresent": true,
+    "groupId": null
+  }
+]
