@@ -1,0 +1,70 @@
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #1a1a2e;
+  padding: 24px;
+}
+
+#root {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  min-height: 100%;
+}
+
+
+.layout-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: 1fr;
+  gap: 20px;
+  min-height: 0;
+}
+
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+.studentList {
+  background-color: #212c4a;
+  border-radius: 12px;
+  padding: 24px;
+  flex: 1;
+  min-height: 0;
+}
+.controls {
+  background-color: #6d90bb;
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 400px;
+  margin: 0 auto;
+}
+
+.controls button {
+  height: auto;
+  background-color: #212c4a;
+  color: #ffffff;
+  padding: 0.5rem;
+  border: 2px solid #1a1a2e;
+  border-radius: 5px;
+}
