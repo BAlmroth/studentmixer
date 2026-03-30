@@ -6,6 +6,6 @@ import {MemoExample} from './MemoExample.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MemoExample />
+    <App />
   </StrictMode>,
 )
