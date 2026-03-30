@@ -5,7 +5,6 @@ import { MixedList } from "./MixedList";
 import "./App.css";
 import { useStudents } from "./hooks/UseStudents";
 
-
 function App() {
   const {
     present,
