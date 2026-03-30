@@ -29,11 +29,12 @@ const MixedSubHeading = styled(MixedHeading)`
 `;
 
 // 5 color prop passed from App.jsx
-export function MixedList({ color }) {
+export function MixedList(props) {
     return (
-        <Mixed color={color}>
+        <Mixed>
             <MixedHeading>Mixed</MixedHeading>
-            <MixedSubHeading>extend</MixedSubHeading>
+            {props.children}
         </Mixed>
     )
 }
+

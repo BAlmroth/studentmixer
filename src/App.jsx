@@ -3,64 +3,67 @@ import Person from "./Person";
 import { NotPresentList } from "./NotPresentList";
 import { MixedList } from "./MixedList";
 import "./App.css";
-import { useEffect, useState } from "react";
-import studentsData from "./data/students.json";
+import { useStudents } from "./hooks/UseStudents";
+
 
 function App() {
-  const [students, setStudents] = useState([]);
-  const [isTesting, setIsTesting] = useState(false);
-
-  function togglePresent(studentId) {
-    setStudents((prevStudents) =>
-      prevStudents.map((student) =>
-        student.id === studentId
-          ? { ...student, isPresent: !student.isPresent }
-          : student,
-      ),
-    );
-  }
-
-  const present = students.filter((student) => student?.isPresent);
-  const absent = students.filter((student) => !student?.isPresent);
-
-
-  useEffect(() => {
-    setStudents(studentsData);
-  }, []);
-
+  const {
+    present,
+    absent,
+    groups,
+    loading,
+    error,
+    togglePresent,
+    handleMix,
+    toggleDarkMode,
+  } = useStudents();
 
   return (
     <>
       <div className="controls">
-        <button id="mixButton">mix</button>
+        <button onClick={handleMix}>Mix</button>
+        <button onClick={toggleDarkMode}>Toggle dark mode</button>
         <button id="resetButton">reset</button>
       </div>
 
       <div className="layout-wrapper">
         <div className="left-column">
           <StudentList>
-            {present?.map((student) => (
-              <Person
-                key={student.id}
-                {...student}
-                onClickHandler={() => togglePresent(student.id)}
-              />
-            ))}
+            {loading && <p>Loading...</p>}
+            {error && <p className="error">{error}</p>}
+            {!loading &&
+              !error &&
+              present?.map((student) => (
+                <Person
+                  key={student.id}
+                  {...student}
+                  onClickHandler={() => togglePresent(student.id)}
+                />
+              ))}
           </StudentList>
 
           <NotPresentList>
-            {absent?.map((student) => (
-              <Person
-                key={student.id}
-                {...student}
-                onClickHandler={() => togglePresent(student.id)}
-              />
-            ))}
+            {!loading &&
+              !error &&
+              absent?.map((student) => (
+                <Person
+                  key={student.id}
+                  {...student}
+                  onClickHandler={() => togglePresent(student.id)}
+                />
+              ))}
           </NotPresentList>
         </div>
 
-        {/* 5 color prop passed in */}
-        <MixedList color="#7b1f1f" />
+        <MixedList bg="darkblue">
+          {groups.map((group, index) => (
+            <div key={index} className="group">
+              {group.map((student) => (
+                <Person key={student.id} {...student} />
+              ))}
+            </div>
+          ))}
+        </MixedList>
       </div>
     </>
   );
