@@ -25,7 +25,7 @@ export function useStudents() {
   }
 
   const fetchData = () => {
-    fetch("./src/data/students.json")
+    fetch("./students.json")
       .then((response) => response.json())
       .then((json) => {
         setStudents(json.students);
