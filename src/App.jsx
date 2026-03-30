@@ -3,7 +3,7 @@ import Person from "./Person";
 import { NotPresentList } from "./NotPresentList";
 import { MixedList } from "./MixedList";
 import "./App.css";
-import { UseStudents } from "./hooks/UseStudents";
+import { useStudents } from "./hooks/useStudents";
 
 function App() {
   const {
@@ -15,7 +15,7 @@ function App() {
     togglePresent,
     handleMix,
     toggleDarkMode,
-  } = UseStudents();
+  } = useStudents();
 
   return (
     <>

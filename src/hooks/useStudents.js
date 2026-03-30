@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 
-export function UseStudents() {
+export function useStudents() {
   const [students, setStudents] = useState([]);
   const [isTesting, setIsTesting] = useState(false);
   const [groups, setGroups] = useState([]);
